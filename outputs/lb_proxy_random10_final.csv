@@ -1,9 +1,0 @@
-modelo,sec,f1_macro,precision_macro,precision_dm,recall_dm,recall_ctrl,auc,erros,erros_limpos,erros_ruidosos,bal_acc_limpo,f1_sd
-ts:hp61_nonbio@1+hp31_fp@1+hp7d1_vap@1+hp61_nonbio@1+hp61_fp@pls20+hp7d1_vap@1+hp31_fp@1+hp7d1_nonbio@2:xgb,116.5,0.9692,0.9699,0.9603,0.9815,0.9561,0.9951,19.1667,18.0,1.1667,0.8873,0.0035
-ts:hp61_nonbio@1+hp31_fp@1+hp7d1_vap@1:xgb,96.0,0.9689,0.9695,0.9616,0.9794,0.9578,0.9949,19.3333,18.1667,1.1667,0.8903,0.0027
-ts:hp7d1_vap@2+hp31_fp@1+hp7d1_nonbio@1+hp31_nonbio@2+hp7d1_vap@0.5+raw_nonbio_b2@1+hp31_fp@0.5:xgb,111.0,0.9687,0.9692,0.9611,0.9794,0.9572,0.9944,19.5,18.3333,1.1667,0.8889,0.0029
-ts:hp7d1_vap@2+hp31_fp@1+hp7d1_nonbio@1+hp31_nonbio@2:xgb,113.5,0.9681,0.9689,0.9588,0.981,0.9544,0.9943,19.8333,18.6667,1.1667,0.883,0.0034
-tsz:hp7d1_vap@2+hp31_fp@1+hp7d1_nonbio@1+hp31_nonbio@2+hp7d1_vap@0.5+raw_nonbio_b2@1+hp31_fp@0.5:xgb,145.1,0.9663,0.9664,0.9667,0.9686,0.9639,0.9927,21.0,19.8333,1.1667,0.8995,0.0026
-ts:svm_nonbio+svm_hp7+svm_hp31:xgb,97.1,0.9663,0.9668,0.9591,0.9769,0.955,0.9919,21.0,19.8333,1.1667,0.8822,0.0035
-ts:svm_nonbio+svm_hp7+svm_hp31+svm_hp7d1:xgb,142.7,0.9649,0.9654,0.959,0.9743,0.955,0.9922,21.8333,20.6667,1.1667,0.8809,0.0027
-ts:svm_nonbio+svm_hp7+svm_hp7d1:xgb,124.0,0.9636,0.964,0.958,0.9727,0.9539,0.9916,22.6667,21.5,1.1667,0.8774,0.0034

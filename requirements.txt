@@ -1,16 +1,6 @@
-# Python 3.12 — versões exatas usadas no projeto
+# Python 3.12
 numpy==2.5.5
 pandas==3.1.2
 scipy==1.18.1
 scikit-learn==1.9.1
-joblib==1.6.0
 xgboost==3.4.1
-lightgbm==4.7.0
-catboost==1.2.10
-torch==2.15.0
-tabpfn==10.3.0
-matplotlib==3.11.2
-seaborn==0.13.2
-shap==0.54.1
-ucimlrepo==0.0.7
-pypdf==7.3.0

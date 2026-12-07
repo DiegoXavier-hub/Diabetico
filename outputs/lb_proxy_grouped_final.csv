@@ -1,3 +1,0 @@
-modelo,sec,f1_macro,precision_macro,precision_dm,recall_dm,recall_ctrl,auc,erros,erros_limpos,erros_ruidosos,bal_acc_limpo,f1_sd
-ts:svm_nonbio+svm_hp7+svm_hp31:xgb,32.9,0.9382,0.9418,0.9124,0.9753,0.8989,0.9804,38.3333,36.0,2.3333,0.7508,0.0008
-ts:hp61_nonbio@1+hp31_fp@1+hp7d1_vap@1+hp61_nonbio@1+hp61_fp@pls20+hp7d1_vap@1+hp31_fp@1+hp7d1_nonbio@2:xgb,27.7,0.9376,0.9423,0.9076,0.9805,0.8922,0.9844,38.6667,36.3333,2.3333,0.7373,0.0028

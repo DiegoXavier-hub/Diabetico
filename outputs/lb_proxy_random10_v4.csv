@@ -1,3 +1,0 @@
-modelo,sec,f1_macro,precision_macro,precision_dm,recall_dm,recall_ctrl,auc,erros,erros_limpos,erros_ruidosos,bal_acc_limpo,f1_sd
-ts:@v4:xgb,2113.5,0.9676,0.9683,0.9583,0.9805,0.9539,0.9941,20.1667,19.0,1.1667,0.8814,0.004
-ts:@unif72:xgb,1273.1,0.9655,0.9662,0.9558,0.9789,0.9511,0.9926,21.5,20.3333,1.1667,0.8739,0.0036

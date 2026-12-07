@@ -1,14 +1,6 @@
-# Base da competição: uso exclusivo da disciplina, NÃO pode ser publicada (CC BY-NC-ND)
-data/raw/
+# Dados da competição: uso exclusivo da disciplina, não podem ser publicados (CC BY-NC-ND)
+data/
 *.zip
-data/external/*.csv
 # Ambiente
 .venv/
 __pycache__/
-*.pyc
-.ipynb_checkpoints/
-catboost_info/
-# Não publicar (repositório público): texto da competição, artigo de terceiros, gabarito de ids
-rules.md
-*.pdf
-submission_template.csv

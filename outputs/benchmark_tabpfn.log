@@ -1,6 +1,0 @@
-n=624 grupos=436 baixo-ruído=379 folds=15
-{"prep": "full_b4", "model": "tabpfn", "dim": 934, "sec": 575.6, "f1_macro": 0.8909, "precision_macro": 0.9003, "precision_dm": 0.8519, "recall_dm": 0.9588, "recall_ctrl": 0.82, "auc": 0.9608, "lowN_f1_macro": 0.6886, "lowN_bal_acc": 0.6591, "lowN_auc": 0.8445, "f1_sd": 0.005}
-{"prep": "bio_sg_b2", "model": "tabpfn", "dim": 596, "sec": 671.5, "f1_macro": 0.8723, "precision_macro": 0.8789, "precision_dm": 0.842, "recall_dm": 0.9311, "recall_ctrl": 0.8111, "auc": 0.9435, "lowN_f1_macro": 0.6777, "lowN_bal_acc": 0.661, "lowN_auc": 0.8065, "f1_sd": 0.015}
-     prep  model  f1_macro  f1_sd  recall_dm  recall_ctrl  precision_macro    auc  lowN_f1_macro  lowN_bal_acc  lowN_auc   sec
-  full_b4 tabpfn    0.8909  0.005     0.9588       0.8200           0.9003 0.9608         0.6886        0.6591    0.8445 575.6
-bio_sg_b2 tabpfn    0.8723  0.015     0.9311       0.8111           0.8789 0.9435         0.6777        0.6610    0.8065 671.5

@@ -1,97 +1,69 @@
-"""Pré-processamentos espectrais SEM estado aprendido (aplicados por espectro).
+"""Visões espectrais e medida de ruído. Tudo é calculado espectro a espectro, sem parâmetros aprendidos,
+portanto não há vazamento entre treino e validação. (Padronização e calibração, que aprendem com os
+dados, ficam dentro dos modelos.)
 
-Como nenhum deles estima parâmetros a partir do conjunto de dados, não há vazamento entre
-folds de validação. Transformações com estado (padronização, PCA) ficam dentro dos pipelines
-de cada modelo e são ajustadas apenas no fold de treino.
+Uma visão é descrita por um nome "<transformação>_<região>":
+  transformação  hp<N>   resíduo de alta frequência X − SG(X, N, 2) (Savitzky–Golay, janela N, ordem 2)
+                 hp<N>d1 o mesmo resíduo seguido de diferença de primeira ordem
+  região         full    espectro inteiro (399–4000 cm⁻¹)
+                 nonbio  faixas sem bioquímica útil: < 900, 1800–2800 e > 3050 cm⁻¹
+                 vap     faixas das linhas de vapor d'água: 1300–2300 e 3500–5000 cm⁻¹
+                 fp      impressão digital bioquímica: 900–1800 cm⁻¹
+Exemplo: "hp7d1_vap" = resíduo com janela 7, diferenciado, só nas faixas de vapor d'água.
 """
 import numpy as np
 from scipy.signal import savgol_filter
-from sklearn.base import BaseEstimator, TransformerMixin
 
-BIO_REGIONS = [(900, 1800), (2800, 3050)]          # impressão digital + CH alifático
-BIO_WIDE = [(900, 1800), (2800, 3700)]             # + amida A / OH
-# complemento de BIO_REGIONS: borda baixa, região silenciosa/CO2 e O–H/vapor d'água (sem bioquímica útil,
-# mas com a "impressão digital" de aquisição; ver REGISTRO, etapa da meta 0,96447)
-NONBIO_REGIONS = [(0, 899.9), (1800.1, 2799.9), (3050.1, 5000)]
-
-
-class Spectral(BaseEstimator, TransformerMixin):
-    """Pipeline espectral configurável.
-
-    regions : None (todo o espectro) ou lista de (lo, hi) em cm^-1
-    sg      : None ou (janela, ordem) do filtro Savitzky–Golay (suavização, deriv=0)
-    hp      : None ou janela; se dado, usa só o resíduo de alta frequência X − SG(X, hp, 2)
-    diff    : se True, aplica diferença de primeira ordem ao final (por segmento)
-    norm    : None | "l2" (normalização vetorial) | "snv"
-    bin     : fator de agregação (média de pontos vizinhos) para reduzir dimensão
-    """
-
-    def __init__(self, wn, regions=None, sg=None, norm=None, bin=1, hp=None, diff=False):
-        self.diff = diff
-        self.wn = wn
-        self.regions = regions
-        self.sg = sg
-        self.hp = hp
-        self.norm = norm
-        self.bin = bin
-
-    def fit(self, X, y=None):
-        return self
-
-    def mask(self):
-        if self.regions is None:
-            return np.ones(len(self.wn), bool)
-        m = np.zeros(len(self.wn), bool)
-        for lo, hi in self.regions:
-            m |= (self.wn >= lo) & (self.wn <= hi)
-        return m
-
-    def _segments(self):
-        """Índices contíguos de cada região (suavização não atravessa regiões)."""
-        m = self.mask()
-        idx = np.flatnonzero(m)
-        cuts = np.flatnonzero(np.diff(idx) > 1) + 1
-        return np.split(idx, cuts)
-
-    def transform(self, X):
-        parts, wparts = [], []
-        for seg in self._segments():
-            S = X[:, seg]
-            w = self.wn[seg]
-            if self.hp is not None:
-                S = S - savgol_filter(S, self.hp, 2, axis=1)
-            if self.sg is not None:
-                win, order = self.sg
-                S = savgol_filter(S, win, order, axis=1)
-            if self.bin > 1:
-                n = (S.shape[1] // self.bin) * self.bin
-                S = S[:, :n].reshape(len(S), -1, self.bin).mean(2)
-                w = w[:n].reshape(-1, self.bin).mean(1)
-            if self.diff:
-                S = np.diff(S, axis=1)
-                w = (w[1:] + w[:-1]) / 2
-            parts.append(S)
-            wparts.append(w)
-        Z = np.hstack(parts)
-        self.wn_out_ = np.concatenate(wparts)
-        if self.norm == "l2":
-            Z = Z / np.linalg.norm(Z, axis=1, keepdims=True)
-        elif self.norm == "snv":
-            Z = (Z - Z.mean(1, keepdims=True)) / Z.std(1, keepdims=True)
-        return Z
-
-
-PREPROCS = {
-    # nome: kwargs de Spectral
-    "full_b4": dict(regions=None, sg=None, norm=None, bin=4),
-    "full_sg_b4": dict(regions=None, sg=(15, 2), norm=None, bin=4),
-    "bio_sg_b2": dict(regions=BIO_REGIONS, sg=(15, 2), norm=None, bin=2),
-    "bio_sg_b2_l2": dict(regions=BIO_REGIONS, sg=(15, 2), norm="l2", bin=2),
+REGIONS = {
+    "full": None,
+    "nonbio": [(0, 899.9), (1800.1, 2799.9), (3050.1, 5000)],
+    "vap": [(1300, 2300), (3500, 5000)],
+    "fp": [(900, 1800)],
 }
 
 
+class Spectral:
+    """Recorta regiões e, em cada trecho contíguo (o filtro nunca atravessa duas regiões), aplica na ordem:
+    resíduo de alta frequência (hp), média de `bin` pontos vizinhos e diferença de primeira ordem."""
+
+    def __init__(self, wn, regions=None, hp=None, diff=False, bin=1):
+        self.wn, self.regions, self.hp, self.diff, self.bin = wn, regions, hp, diff, bin
+
+    def _segments(self):
+        if self.regions is None:
+            mask = np.ones(len(self.wn), bool)
+        else:
+            mask = np.zeros(len(self.wn), bool)
+            for lo, hi in self.regions:
+                mask |= (self.wn >= lo) & (self.wn <= hi)
+        idx = np.flatnonzero(mask)
+        return np.split(idx, np.flatnonzero(np.diff(idx) > 1) + 1)
+
+    def transform(self, X):
+        parts = []
+        for seg in self._segments():
+            S = X[:, seg]
+            if self.hp is not None:
+                S = S - savgol_filter(S, self.hp, 2, axis=1)
+            if self.bin > 1:
+                n = (S.shape[1] // self.bin) * self.bin
+                S = S[:, :n].reshape(len(S), -1, self.bin).mean(2)
+            if self.diff:
+                S = np.diff(S, axis=1)
+            parts.append(S)
+        return np.hstack(parts)
+
+
+def view(wn, name):
+    """Constrói a visão a partir do nome (ver docstring do módulo)."""
+    kind, region = name.split("_")
+    d1 = kind.endswith("d1")
+    window = int(kind[2:-2] if d1 else kind[2:])
+    return Spectral(wn, regions=REGIONS[region], hp=window, diff=d1)
+
+
 def noise_level(X, wn, lo=1900, hi=2300):
-    """Ruído (dp do resíduo SG) numa região sem sinal biológico. Usado só para análise."""
+    """Ruído de cada espectro: desvio-padrão do resíduo SG(15, 2) na região silenciosa 1900–2300 cm⁻¹."""
     m = (wn >= lo) & (wn <= hi)
     S = X[:, m]
     return (S - savgol_filter(S, 15, 2, axis=1)).std(1)
