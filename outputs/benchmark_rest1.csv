@@ -1,0 +1,2 @@
+prep,model,dim,sec,f1_macro,precision_macro,precision_dm,recall_dm,recall_ctrl,auc,lowN_f1_macro,lowN_bal_acc,lowN_auc,f1_sd
+full_b4,catboost,934,121.6,0.9129,0.9173,0.8857,0.9568,0.8667,0.9686,0.6928,0.6612,0.8682,0.0035

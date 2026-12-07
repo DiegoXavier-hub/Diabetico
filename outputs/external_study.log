@@ -1,0 +1,29 @@
+(253680, 21) 0.1393
+{"model": "plsda", "sec": 11.7, "f1_macro": 0.6698, "precision_macro": 0.6554, "recall_dm": 0.5139, "recall_ctrl": 0.8718, "auc": 0.8191, "thr": 0.27, "f1_sd": 0.0021}
+{"model": "logreg", "sec": 8.6, "f1_macro": 0.6732, "precision_macro": 0.6583, "recall_dm": 0.5228, "recall_ctrl": 0.8718, "auc": 0.822, "thr": 0.254, "f1_sd": 0.0021}
+{"model": "lgbm", "sec": 62.6, "f1_macro": 0.6804, "precision_macro": 0.6664, "recall_dm": 0.5242, "recall_ctrl": 0.8794, "auc": 0.8285, "thr": 0.28, "f1_sd": 0.0015}
+{"model": "xgb", "sec": 50.7, "f1_macro": 0.6802, "precision_macro": 0.6663, "recall_dm": 0.5228, "recall_ctrl": 0.8797, "auc": 0.8289, "thr": 0.28, "f1_sd": 0.0017}
+{"model": "catboost", "sec": 160.0, "f1_macro": 0.6812, "precision_macro": 0.6689, "recall_dm": 0.5122, "recall_ctrl": 0.8851, "auc": 0.8297, "thr": 0.284, "f1_sd": 0.0022}
+Traceback (most recent call last):
+  File "G:\dev\Detecção de Diabetes\src\external_study.py", line 74, in <module>
+    m = make(name, k).fit(Xf, yf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\diego\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "G:\dev\Detecção de Diabetes\.venv\Lib\site-packages\tabpfn\classifier.py", line 1172, in fit
+    self._initialize_dataset_preprocessing_with_decisions(
+  File "G:\dev\Detecção de Diabetes\.venv\Lib\site-packages\tabpfn\classifier.py", line 977, in _initialize_dataset_preprocessing_with_decisions
+    validate_and_clean_fit_input(
+  File "G:\dev\Detecção de Diabetes\.venv\Lib\site-packages\tabpfn\base.py", line 657, in validate_and_clean_fit_input
+    X, y, y_name = ensure_compatible_fit_inputs(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\dev\Detecção de Diabetes\.venv\Lib\site-packages\tabpfn\validation.py", line 165, in ensure_compatible_fit_inputs
+    validate_dataset_size(
+  File "G:\dev\Detecção de Diabetes\.venv\Lib\site-packages\tabpfn\validation.py", line 234, in validate_dataset_size
+    _validate_num_samples_for_cpu(
+  File "G:\dev\Detecção de Diabetes\.venv\Lib\site-packages\tabpfn\validation.py", line 429, in _validate_num_samples_for_cpu
+    raise RuntimeError(
+RuntimeError: Running on CPU with more than 1000 samples is not allowed by default due to slow performance.
+To override this behavior, set the environment variable TABPFN_ALLOW_CPU_LARGE_DATASET=1 or set ignore_pretraining_limits=True.
+Alternatively, consider using a GPU or the tabpfn-client API: https://github.com/PriorLabs/tabpfn-client

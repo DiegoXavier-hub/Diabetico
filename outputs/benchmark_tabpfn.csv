@@ -1,0 +1,3 @@
+prep,model,dim,sec,f1_macro,precision_macro,precision_dm,recall_dm,recall_ctrl,auc,lowN_f1_macro,lowN_bal_acc,lowN_auc,f1_sd
+full_b4,tabpfn,934,575.6,0.8909,0.9003,0.8519,0.9588,0.82,0.9608,0.6886,0.6591,0.8445,0.005
+bio_sg_b2,tabpfn,596,671.5,0.8723,0.8789,0.842,0.9311,0.8111,0.9435,0.6777,0.661,0.8065,0.015

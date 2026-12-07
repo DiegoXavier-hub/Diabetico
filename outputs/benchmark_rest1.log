@@ -1,0 +1,4 @@
+﻿n=624 grupos=436 baixo-ru�do=379 folds=15
+{"prep": "full_b4", "model": "catboost", "dim": 934, "sec": 121.6, "f1_macro": 0.9129, "precision_macro": 0.9173, "precision_dm": 0.8857, "recall_dm": 0.9568, "recall_ctrl": 0.8667, "auc": 0.9686, "lowN_f1_macro": 0.6928, "lowN_bal_acc": 0.6612, "lowN_auc": 0.8682, "f1_sd": 0.0035}
+   prep    model  f1_macro  f1_sd  recall_dm  recall_ctrl  precision_macro    auc  lowN_f1_macro  lowN_bal_acc  lowN_auc   sec
+full_b4 catboost    0.9129 0.0035     0.9568       0.8667           0.9173 0.9686         0.6928        0.6612    0.8682 121.6

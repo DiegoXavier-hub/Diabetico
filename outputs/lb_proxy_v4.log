@@ -1,0 +1,5 @@
+{"modelo": "ts:@v4:xgb", "sec": 2113.5, "f1_macro": 0.9676, "precision_macro": 0.9683, "precision_dm": 0.9583, "recall_dm": 0.9805, "recall_ctrl": 0.9539, "auc": 0.9941, "erros": 20.1667, "erros_limpos": 19.0, "erros_ruidosos": 1.1667, "bal_acc_limpo": 0.8814, "f1_sd": 0.004}
+{"modelo": "ts:@unif72:xgb", "sec": 1273.1, "f1_macro": 0.9655, "precision_macro": 0.9662, "precision_dm": 0.9558, "recall_dm": 0.9789, "recall_ctrl": 0.9511, "auc": 0.9926, "erros": 21.5, "erros_limpos": 20.3333, "erros_ruidosos": 1.1667, "bal_acc_limpo": 0.8739, "f1_sd": 0.0036}
+        modelo  f1_macro  f1_sd   erros  erros_limpos  erros_ruidosos  bal_acc_limpo  recall_dm  recall_ctrl    auc    sec
+    ts:@v4:xgb    0.9676 0.0040 20.1667       19.0000          1.1667         0.8814     0.9805       0.9539 0.9941 2113.5
+ts:@unif72:xgb    0.9655 0.0036 21.5000       20.3333          1.1667         0.8739     0.9789       0.9511 0.9926 1273.1

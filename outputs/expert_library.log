@@ -1,0 +1,32 @@
+240 configurações em 482s
+   especialista  auc_selecao  auc_validacao
+  hp61_nonbio@1       0.9703         0.9697
+    hp7d1_vap@2       0.9702         0.9713
+    hp7d1_vap@1       0.9696         0.9708
+    hp61_full@1       0.9679         0.9696
+ hp7d1_nonbio@2       0.9664         0.9681
+ d1_nonbio_b2@1       0.9661         0.9657
+   hp7d1_full@1       0.9659         0.9691
+hp61_nonbio@0.5       0.9655         0.9638
+      hp7_vap@2       0.9653         0.9666
+  hp61_full@0.5       0.9652         0.9665
+  hp7d1_vap@0.5       0.9651         0.9667
+  hp61_nonbio@2       0.9647         0.9642
+ hp7d1_nonbio@1       0.9642         0.9683
+      hp7_vap@1       0.9637         0.9649
+     hp7_full@1       0.9635         0.9664
+passo  1: +hp61_nonbio@1            seleção 0.9703 | validação 0.9697
+passo  2: +hp31_fp@1                seleção 0.9777 | validação 0.9773
+passo  3: +hp7d1_vap@1              seleção 0.9820 | validação 0.9817
+passo  4: +hp61_nonbio@1            seleção 0.9822 | validação 0.9821
+passo  5: +hp61_fp@pls20            seleção 0.9828 | validação 0.9820
+passo  6: +hp7d1_vap@1              seleção 0.9832 | validação 0.9832
+passo  7: +hp31_fp@1                seleção 0.9838 | validação 0.9834
+passo  8: +hp7d1_nonbio@2           seleção 0.9840 | validação 0.9835
+passo  9: +hp61_nonbio@1            seleção 0.9838 | validação 0.9833
+passo 10: +hp7d1_vap@1              seleção 0.9839 | validação 0.9834
+passo 11: +hp7d1_fp@pls20           seleção 0.9842 | validação 0.9833
+passo 12: +hp7d1_nonbio@2           seleção 0.9844 | validação 0.9834
+passo 13: +hp31_fp@1                seleção 0.9844 | validação 0.9834
+passo 14: +hp7d1_vap@1              seleção 0.9844 | validação 0.9836
+passo 15: +hp61_nonbio@1            seleção 0.9845 | validação 0.9837
